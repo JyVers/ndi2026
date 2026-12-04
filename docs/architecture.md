@@ -42,9 +42,11 @@ tests/
 docker compose up --build -d
 ```
 
-Open `http://localhost:8080`. The frontend image includes only BusyBox and static files.
+Open `http://localhost:67`. The frontend image includes only BusyBox and static files.
 The smaller, statically linked `busybox:1.37-musl` variant serves the site using
-its built-in `httpd`. A separate Node.js container handles signaling on port 8081.
+its built-in `httpd`. The Node.js service is the single public entry point: it
+handles WebSocket signaling at `/api` and forwards other requests to BusyBox.
+Port 8081 is internal only; Compose publishes the site on TCP port 67.
 After changing website files, run the same command to rebuild.
 
 Stop with:
@@ -71,6 +73,9 @@ npm ci --prefix server
 npm start --prefix server
 ```
 
+Visit `http://localhost:8081` for the combined development site and `/api` endpoint.
+The gateway forwards page requests to the Python server on port 8000.
+
 ### P2P chat
 
 1. Open **CHAT P2P** and choose **CRÉER / REJOINDRE**.
@@ -80,10 +85,10 @@ npm start --prefix server
 Use two browser windows to test locally. For users on different devices, share a
 reachable hostname rather than `localhost`. Remote use requires HTTPS.
 
-The client uses the page hostname on port 8081 for signaling by default.
-For production, terminate TLS at your hosting proxy and set the `signaling-url`
-meta tag in `index.html` to the public `wss://` endpoint. Forward WebSocket
-upgrades to the signaling container.
+The client uses the same host and port as the page, at `/api`, automatically
+choosing `ws://` or `wss://`. For production, terminate TLS at your hosting proxy
+and forward HTTP requests and WebSocket upgrades to the signaling container.
+The `signaling-url` meta tag can optionally override the default endpoint.
 
 Chat text travels only over the encrypted WebRTC data channel. Signaling forwards
 offers, answers, and ICE candidates, not chat messages. Rooms and up to 100 displayed

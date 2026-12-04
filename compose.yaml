@@ -1,9 +1,11 @@
 services:
   web:
     build: .
-    ports:
-      - "8080:80"
   signaling:
     build: ./server
+    environment:
+      STATIC_ORIGIN: http://web
+    depends_on:
+      - web
     ports:
-      - "8081:8081"
+      - "67:8081"

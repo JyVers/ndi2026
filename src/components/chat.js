@@ -39,14 +39,12 @@ export function initChat() {
     connect.disabled = true;
     leave.hidden = false;
     setStatus('Connexion au salon…');
-    const endpoint = new URL(location.href);
+    const endpoint = new URL(document.querySelector('meta[name="signaling-url"]').content || '/api', location.href);
     endpoint.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    endpoint.port = '8081';
-    endpoint.pathname = '/';
     endpoint.search = endpoint.hash = '';
     try {
       session = connectPeer({
-        url: document.querySelector('meta[name="signaling-url"]').content || endpoint.href,
+        url: endpoint.href,
         room,
         onStatus: setStatus,
         onMessage: message => append('Correspondant', message),

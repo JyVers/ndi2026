@@ -1,8 +1,28 @@
 import { WebSocketServer, WebSocket } from 'ws';
+import { createServer, request as proxyRequest } from 'node:http';
 
-export function createSignalingServer({ port = 8081 } = {}) {
+export function createSignalingServer({ port = 8081, staticOrigin = 'http://127.0.0.1:8000' } = {}) {
   const rooms = new Map();
-  const server = new WebSocketServer({ port, maxPayload: 16384 });
+  const origin = new URL(staticOrigin);
+  const http = createServer((request, response) => {
+    const upstream = proxyRequest(origin, {
+      method: request.method,
+      path: request.url,
+      headers: { ...request.headers, host: origin.host },
+    }, result => {
+      response.writeHead(result.statusCode, result.headers);
+      result.on('error', () => response.destroy());
+      result.pipe(response);
+    });
+    upstream.on('error', () => {
+      if (response.headersSent) response.destroy();
+      else response.writeHead(502).end('Website unavailable');
+    });
+    upstream.setTimeout(10000, () => upstream.destroy());
+    request.on('aborted', () => upstream.destroy());
+    request.pipe(upstream);
+  });
+  const server = new WebSocketServer({ server: http, path: '/api', maxPayload: 16384 });
   const send = (socket, message) => {
     if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   };
@@ -55,6 +75,10 @@ export function createSignalingServer({ port = 8081 } = {}) {
       else { socket.alive = false; socket.ping(); }
     }
   }, 30000);
-  server.on('close', () => clearInterval(heartbeat));
+  server.on('close', () => {
+    clearInterval(heartbeat);
+    http.close();
+  });
+  http.listen(port);
   return server;
 }
