@@ -1,0 +1,13 @@
+#wheel {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+#result {
+  display: block;
+  font: bold 32px monospace;
+  margin: 12px;
+  letter-spacing: 4px;
+}

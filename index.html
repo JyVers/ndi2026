@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="signaling-url" content="">
+  <title>EPOCH — Roulette</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/wheel.css">
+  <link rel="stylesheet" href="styles/booster.css">
+  <link rel="stylesheet" href="styles/cards.css">
+  <link rel="stylesheet" href="styles/chat.css">
+  <link rel="stylesheet" href="styles/accessibility.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main>
+    <h1>EPOCH</h1>
+    <section id="roulette">
+      <p>[ SÉLECTEUR TEMPOREL ]</p>
+      <canvas id="wheel" width="480" height="480" aria-label="Roulette des années 2006 à 2045"></canvas>
+      <output id="result" aria-live="polite">----</output>
+      <button id="spin" type="button">▶ LANCER</button>
+      <small>40 ANNÉES • 2006–2045</small>
+    </section>
+
+    <section id="booster" hidden aria-labelledby="booster-title">
+      <h2 id="booster-title" tabindex="-1"></h2>
+      <p id="pack-hint">VOTRE VOYAGE TEMPOREL EST PRÊT.<br>OUVREZ LE PACK POUR DÉCOUVRIR VOS 5 CARTES.</p>
+      <button id="pack" class="pack" type="button" aria-label="Ouvrir le pack de 5 cartes">
+        <img class="pack-body" src="assets/card-pack.png" alt="Pack EPOCH — 5 cartes à collectionner" width="1024" height="1536">
+        <img class="pack-top" src="assets/card-pack.png" alt="" width="1024" height="1536">
+      </button>
+      <div id="cards" class="cards" hidden></div>
+      <button id="reveal" type="button" hidden>RÉVÉLER UNE CARTE</button>
+      <button id="again" type="button" hidden>↻ RELANCER LA ROUE</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <details id="chat">
+    <summary>↔ CHAT P2P</summary>
+    <p>2 personnes · sans historique · connexion directe pouvant révéler votre IP.</p>
+    <form id="chat-room">
+      <button id="chat-connect" type="submit">CRÉER / REJOINDRE</button>
+      <button id="chat-leave" type="button" hidden>QUITTER</button>
+    </form>
+    <label for="chat-link">Lien à partager</label>
+    <input id="chat-link" type="url" readonly placeholder="Créez un salon pour obtenir le lien">
+    <p id="chat-status" role="status" aria-live="polite">Sans relais TURN : certains réseaux ne permettent pas la connexion.</p>
+    <ol id="chat-messages" role="log" aria-label="Messages du chat" aria-live="polite"></ol>
+    <form id="chat-send">
+      <input id="chat-text" aria-label="Votre message" maxlength="2000" autocomplete="off" placeholder="Votre message…" required disabled>
+      <button id="chat-submit" type="submit" disabled>ENVOYER</button>
+    </form>
+  </details>
+
+  <template id="card-template">
+    <span class="card-inner">
+      <span class="card-back" aria-hidden="true">
+        <span>⌛</span>
+        <strong>EPOCH</strong>
+        <small>À RÉVÉLER</small>
+      </span>
+      <span class="card-front" aria-hidden="true">
+        <img width="200" height="300" draggable="false" alt="">
+      </span>
+    </span>
+  </template>
+</body>
+</html>

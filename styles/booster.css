@@ -1,0 +1,58 @@
+.pack {
+  display: block;
+  position: relative;
+  width: min(78%, 280px);
+  margin: 24px auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.pack:hover:not(:disabled) {
+  transform: translateY(-6px) rotate(-2deg);
+  filter: drop-shadow(0 0 16px #83be6570);
+}
+
+.pack:disabled {
+  opacity: 1;
+}
+
+.pack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.pack-top {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 19%, 0 19%);
+}
+
+.pack-body {
+  clip-path: polygon(0 19%, 100% 19%, 100% 100%, 0 100%);
+}
+
+.pack.opening .pack-top {
+  animation: tear 0.7s ease-in forwards;
+}
+
+.pack.opening .pack-body {
+  animation: unwrap 0.7s ease-in forwards;
+}
+
+@keyframes tear {
+  to {
+    transform: translate(65px, -100px) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes unwrap {
+  to {
+    transform: translateY(70px) scale(0.9);
+    opacity: 0;
+  }
+}

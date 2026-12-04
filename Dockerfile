@@ -1,9 +1,9 @@
-FROM python:3.12-slim
-WORKDIR /app
-COPY app.py ./
-COPY musee ./musee
-COPY static ./static
-ENV PORT=8000 PYTHONUNBUFFERED=1
-EXPOSE 8000
-VOLUME ["/app/data"]
-CMD ["python", "app.py"]
+FROM busybox:1.37-musl
+
+COPY index.html /www/index.html
+COPY styles/ /www/styles/
+COPY src/ /www/src/
+COPY assets/ /www/assets/
+
+EXPOSE 80
+CMD ["httpd", "-f", "-p", "80", "-h", "/www"]

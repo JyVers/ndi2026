@@ -1,0 +1,8 @@
+{
+  "name": "epoch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
