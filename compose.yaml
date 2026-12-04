@@ -1,6 +1,8 @@
 services:
   web:
     build: .
+    ports:
+      - "67:80"
   signaling:
     build: ./server
     environment:
@@ -8,4 +10,4 @@ services:
     depends_on:
       - web
     ports:
-      - "67:8081"
+      - "8081:8081"
